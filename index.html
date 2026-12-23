@@ -185,7 +185,50 @@ export class PayslipComponent {
   </div>
 </section>
 
-<section class="band shop" id="projects">
+<section class="band month" id="projects">
+  <div class="wrap">
+    <div class="two">
+      <h2 data-t="monthTitle">The month when the law changed twice</h2>
+      <div class="prose">
+        <p data-t="month1">A personal project: a web application that works out a month of payroll. You record overtime and leave, the payslip is recalculated on the spot, and a closed month no longer changes.</p>
+        <p class="tools">Java, Spring Boot, Angular, SQL Server</p>
+        <p class="links"><a class="btn" href="https://github.com/diegovinascodev/monthly-payroll" data-t="shopCode">See the code on GitHub</a></p>
+      </div>
+    </div>
+
+    <div class="lab">
+      <div>
+        <h3 data-t="dayTitle">Choose the day somebody worked late</h3>
+        <p class="prose" data-t="day1">In July 2026 Colombia changed two payroll rules, two weeks apart. The application pays each hour with the rules of its day, so the same hour can be worth more.</p>
+        <fieldset class="days" id="days">
+          <legend class="hidden" data-t="dayLegend">Day of the overtime</legend>
+        </fieldset>
+        <ul class="laws">
+          <li class="p1" data-t="law1">July 1: Sundays and holidays pay 90% extra, up from 80%.</li>
+          <li class="p2" data-t="law2">July 15: a month has 210 hours, down from 220.</li>
+          <li class="mark" data-t="law3">Underlined days are Sundays and holidays.</li>
+        </ul>
+      </div>
+      <div class="hourcard">
+        <h4 id="hourDay"></h4>
+        <table>
+          <tbody>
+            <tr><th scope="row" data-t="hSalary">Monthly salary</th><td id="h-salary"></td></tr>
+            <tr><th scope="row" id="h-hours"></th><td id="h-hour"></td></tr>
+            <tr><th scope="row" data-t="hOvertime">Overtime, 25%</th><td id="h-overtime"></td></tr>
+            <tr id="h-sunday"><th scope="row"></th><td></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" data-t="hTotal">One hour of overtime</th><td id="h-total"></td></tr></tfoot>
+        </table>
+        <p class="hournote" id="hourNote" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <figure class="appshot"><img src="img/payroll-en.jpg" data-t-src="monthImg" width="1600" height="960" loading="lazy" alt="The application with a month of payroll: five invented employees and the payslip of one of them." data-t-alt="altMonth"><figcaption data-t="capMonth">The application, with invented people. The payslip shows two equal hours that pay different amounts.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band shop" id="shop">
   <div class="wrap">
     <div class="two">
       <h2 data-t="shopTitle">A Shopify store and the app that watches over it</h2>
@@ -307,6 +350,7 @@ export class PayslipComponent {
     </div>
     <ol class="time">
       <li><span data-t="y1">January 2024 to today</span><b data-t="y1h">Software engineer</b><p data-t="y1p">Universidad Surcolombiana. Payroll and pre-payroll in the financial ERP.</p></li>
+      <li><span data-t="y5">December 2026</span><b data-t="y5h">Monthly payroll</b><p data-t="y5p">Personal project: a web application in Java, Spring Boot and Angular.</p></li>
       <li><span data-t="y2">August 2026</span><b data-t="y2h">Shopify integration</b><p data-t="y2p">Personal project: storefront, admin app and order reports.</p></li>
       <li><span>2019 – 2023</span><b data-t="y3h">Software engineering degree</b><p data-t="y3p">Universidad Surcolombiana, with an emphasis on databases.</p></li>
       <li><span data-t="y4">Course</span><b lang="es">Programa de Desarrollo de Software</b><p data-t="y4p">Colombian Ministry of Information Technologies and Communications (MinTIC).</p></li>

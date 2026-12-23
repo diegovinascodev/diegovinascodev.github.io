@@ -136,6 +136,45 @@ pre{overflow-x:auto;background:var(--ground);color:var(--light);border-radius:8p
 code{font:inherit}
 .k{color:#8fd3b0}.s{color:var(--amber)}.c{color:var(--mist);font-style:italic}.a{color:#c9e29a}.n{color:#f0c987}
 
+/* monthly payroll */
+.month{background:var(--bar)}
+.month .prose .tools{margin-top:14px;color:var(--soft)}
+.month .prose .links{margin-top:20px}
+.month .lab{margin-top:clamp(48px,6vw,76px);align-items:start}
+.month .lab .prose{margin-top:12px}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:24px}
+.wd{font-size:14px;color:var(--soft);text-align:center;padding-bottom:2px}
+.days label{position:relative;display:grid;place-content:center;justify-items:center;min-height:54px;border-radius:5px;background:var(--c);cursor:pointer;line-height:1.1}
+.days input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.days b{font:600 18px/1.1 var(--mono)}
+.days small{font-size:13px}
+.days small:empty{display:none}
+.days .special b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.days label:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.days label:has(:checked){background:var(--amber);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.days label:has(:focus-visible){outline:3px solid var(--rust);outline-offset:2px}
+.p0{--c:var(--paper)}.p1{--c:#b5d6bd}.p2{--c:#2b6a50}
+.days .p2{color:var(--light)}
+.laws{display:grid;gap:6px;margin-top:18px;font-size:16px;line-height:1.4}
+.laws li{display:grid;grid-template-columns:18px 1fr;gap:10px}
+.laws li::before{content:"";height:18px;margin-top:2px;border-radius:4px;background:var(--c)}
+.laws .mark::before{height:3px;margin-top:11px;border-radius:0;background:var(--ink)}
+.hourcard{background:var(--paper);border-radius:8px;overflow:hidden}
+.hourcard h4{font-size:22px;padding:24px 22px 12px}
+.hourcard table{width:100%;border-collapse:collapse}
+.hourcard th,.hourcard td{padding:13px 22px;text-align:left;font-weight:400;line-height:1.35}
+.hourcard td{text-align:right;font:19px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hourcard tbody tr:nth-child(odd){background:#edf5ed}
+.hourcard .off{color:var(--soft)}
+.hourcard tfoot tr{background:var(--amber)}
+.hourcard tfoot th{font-weight:650;font-size:19px}
+.hourcard tfoot td{font-weight:600;font-size:clamp(24px,2.6vw,31px)}
+.hournote{padding:16px 22px 22px;min-height:6.6em}
+.appshot{margin-top:clamp(40px,5vw,64px)}
+.appshot img{border-radius:8px;box-shadow:0 0 0 1px var(--rule)}
+.appshot figcaption{margin-top:10px;color:var(--soft);font-size:16px}
+
 /* shopify */
 .shop{background:var(--ground);color:var(--light);--b:var(--light);--f:var(--ground)}
 .shop .prose .links{margin-top:20px}

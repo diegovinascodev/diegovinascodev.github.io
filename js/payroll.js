@@ -14,6 +14,15 @@
     solidarity: 1,
   };
 
+  // Rules that changed in the middle of 2026, each one with the first day it applies.
+  const LAW = [
+    { from: "2026-01-01", monthHours: 220, sunday: 80 },
+    { from: "2026-07-01", monthHours: 220, sunday: 90 },
+    { from: "2026-07-15", monthHours: 210, sunday: 90 },
+  ];
+  const HOLIDAYS = ["2026-06-29", "2026-07-13", "2026-07-20"];
+  const OVERTIME = 25;
+
   const halfUp = (hundredths) => Math.floor((hundredths + 50) / 100);
   const truncate = (hundredths) => Math.floor(hundredths / 100);
 
@@ -27,6 +36,18 @@
     const solidarityFund = paysSolidarity(salary) ? halfUp(salary * RULES.solidarity) : 0;
     const netPay = salary + transportAllowance - health - pension - solidarityFund;
     return { salary, transportAllowance, health, pension, solidarityFund, netPay };
+  }
+
+  // One hour of daytime overtime, paid with the rules of the day it was worked.
+  function overtimeHour(salary, day) {
+    const period = LAW.findLastIndex((law) => law.from <= day);
+    const { monthHours, sunday } = LAW[period];
+    const special = HOLIDAYS.includes(day) || new Date(day + "T00:00Z").getUTCDay() === 0;
+    const part = (percent) => halfUp((salary * percent) / monthHours);
+    const hour = part(100);
+    const overtime = part(OVERTIME);
+    const surcharge = special ? part(sunday) : 0;
+    return { period, monthHours, sunday, special, hour, overtime, surcharge, total: hour + overtime + surcharge };
   }
 
   // Same 32-bit generator as the game: a seed always produces the same numbers.
@@ -67,7 +88,7 @@
     });
   }
 
-  const api = { RULES, payslip, createRandom, inventSalaries, runningDifference };
+  const api = { RULES, LAW, payslip, overtimeHour, createRandom, inventSalaries, runningDifference };
   if (typeof module !== "undefined") module.exports = api;
   else root.Payroll = api;
 })(this);

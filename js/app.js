@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const { RULES, payslip, inventSalaries, runningDifference } = window.Payroll;
+  const { RULES, payslip, overtimeHour, inventSalaries, runningDifference } = window.Payroll;
   const { FIGHTERS, fight } = window.Duel;
   const { page, live } = window.Texts;
 
@@ -409,6 +409,59 @@
     startFight(seed);
   });
 
+  /* ---------- one hour of overtime, by date ---------- */
+  const HOUR_SALARY = 2310000;
+  const WEEKDAY = { 1: "2026-06-30", 2: "2026-07-14" }; // last ordinary day before each change
+  const SUNDAY = { 1: "2026-06-28", 2: "2026-07-12" };
+  const daysBox = $("#days");
+  const utc = (day) => new Date(day + "T00:00Z");
+  const say = (day, options) => {
+    const text = new Intl.DateTimeFormat(t.locale, { ...options, timeZone: "UTC" }).format(utc(day));
+    return text[0].toUpperCase() + text.slice(1);
+  };
+  const DAYS = Array.from({ length: 35 }, (_, i) => new Date(Date.UTC(2026, 5, 22 + i)).toISOString().slice(0, 10));
+  let chosenDay = "2026-07-15";
+
+  for (const day of DAYS.slice(0, 7)) daysBox.append(Object.assign(el("span", "", "wd"), { ariaHidden: "true" }));
+  for (const day of DAYS) {
+    const { period, special } = overtimeHour(HOUR_SALARY, day);
+    const label = el("label", null, `p${period}${special ? " special" : ""}`);
+    const input = Object.assign(el("input"), { type: "radio", name: "day", value: day, checked: day === chosenDay });
+    label.append(input, el("b", String(utc(day).getUTCDate())), el("small"));
+    daysBox.append(label);
+  }
+  daysBox.addEventListener("change", (event) => {
+    chosenDay = event.target.value;
+    drawHour();
+  });
+
+  function drawHour() {
+    const pay = overtimeHour(HOUR_SALARY, chosenDay);
+    $("#hourDay").textContent = say(chosenDay, { weekday: "long", month: "long", day: "numeric" });
+    $("#h-salary").textContent = number(HOUR_SALARY);
+    $("#h-hours").textContent = t.hHours(pay.monthHours);
+    $("#h-hour").textContent = number(pay.hour);
+    $("#h-overtime").textContent = "+" + number(pay.overtime);
+    $("#h-sunday").classList.toggle("off", !pay.special);
+    $("#h-sunday th").textContent = pay.special ? t.hSunday(pay.sunday) : t.hPlain;
+    $("#h-sunday td").textContent = pay.special ? "+" + number(pay.surcharge) : "0";
+    $("#h-total").textContent = number(pay.total);
+    const last = (pay.special ? SUNDAY : WEEKDAY)[pay.period];
+    const before = last && { special: pay.special, total: number(overtimeHour(HOUR_SALARY, last).total) };
+    $("#hourNote").textContent = t.hourNotes[pay.period](before);
+  }
+  function drawDays() {
+    $$(".wd", daysBox).forEach((node, i) => { node.textContent = say(DAYS[i], { weekday: "short" }).replace(".", ""); });
+    $$("label", daysBox).forEach((label, i) => {
+      const date = utc(DAYS[i]);
+      const first = i === 0 || date.getUTCDate() === 1;
+      $("small", label).textContent = first ? t.monthShort[date.getUTCMonth() - 5] : "";
+      const holiday = label.classList.contains("special") && date.getUTCDay() !== 0;
+      $("input", label).ariaLabel = say(DAYS[i], { weekday: "long", month: "long", day: "numeric" }) + (holiday ? `, ${t.holiday}` : "");
+    });
+    drawHour();
+  }
+
   /* ---------- time in Neiva ---------- */
   function drawClock() {
     const now = new Date();
@@ -420,7 +473,7 @@
 
   /* ---------- language ---------- */
   const english = {};
-  const TARGETS = [["data-t", null], ["data-t-label", "aria-label"], ["data-t-alt", "alt"]];
+  const TARGETS = [["data-t", null], ["data-t-label", "aria-label"], ["data-t-alt", "alt"], ["data-t-src", "src"]];
   for (const [mark, attribute] of TARGETS) {
     for (const node of $$(`[${mark}]`)) {
       english[node.getAttribute(mark)] = attribute ? node.getAttribute(attribute) : node.textContent;
@@ -448,6 +501,7 @@
     drawHook();
     drawFight(current.shown);
     drawHistory();
+    drawDays();
     drawClock();
     if (!remember) return;
     try { localStorage.setItem("lang", lang); } catch { /* private mode */ }
