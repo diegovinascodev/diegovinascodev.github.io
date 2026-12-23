@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diego Vinasco, software engineer</title>
+<meta name="description" content="I build payroll and finance software with Java, Spring Boot, Angular and SQL Server. Move the salary on a real payslip and see how the rules work.">
+<meta name="theme-color" content="#0f1f1a">
+<link rel="canonical" href="https://diegovinascodev.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diego Vinasco, software engineer">
+<meta property="og:description" content="Payroll and finance software with Java, Spring Boot, Angular and SQL Server.">
+<meta property="og:url" content="https://diegovinascodev.github.io/">
+<meta property="og:image" content="https://diegovinascodev.github.io/img/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1f1a'/%3E%3Cpath d='M7 9h18M7 15h18' stroke='%239dbbae' stroke-width='2.5'/%3E%3Cpath d='M7 23h18' stroke='%23f2b84b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..750&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work" data-t="skip">Skip to my work</a>
+
+<header class="nav">
+  <a class="brand" href="#top">Diego Vinasco</a>
+  <nav aria-label="Sections" data-t-label="navLabel">
+    <a href="#work" data-t="navWork">Work</a>
+    <a href="#projects" data-t="navProjects">Projects</a>
+    <a href="#about" data-t="navAbout">About</a>
+    <a href="#contact" data-t="navContact">Contact</a>
+  </nav>
+  <button class="lang" id="lang" type="button" lang="es">Español</button>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="intro">
+    <h1>Diego Vinasco</h1>
+    <p class="role" data-t="role">Software engineer</p>
+    <p class="lead" data-t="lead">I build payroll and finance software. If a calculation is wrong, someone gets paid the wrong amount.</p>
+    <p class="tools">Java, Spring Boot, Angular, SQL Server</p>
+    <p class="links">
+      <a class="btn" href="#work" data-t="seeWork">See my work</a>
+      <a class="btn ghost" href="https://github.com/diegovinascodev">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/diego-vinasco-757578233/">LinkedIn</a>
+    </p>
+  </div>
+
+  <form class="slip" id="slip" aria-labelledby="slipTitle">
+    <div class="sheet">
+      <div class="sliphead">
+        <h2 id="slipTitle" data-t="slipTitle">Payslip, Colombia 2026</h2>
+        <p data-t="slipHint">Move the salary and watch the rules apply.</p>
+      </div>
+      <div class="salary">
+        <label for="salary" data-t="salaryLabel">Monthly salary, in pesos</label>
+        <input id="salary" inputmode="numeric" autocomplete="off" value="4,200,000">
+      </div>
+      <div class="slider">
+        <input id="range" type="range" min="0" max="205" value="49" aria-label="Monthly salary" data-t-label="salaryShort">
+        <div class="marks" id="marks">
+          <button type="button" data-times="1" style="--p:0">1×</button>
+          <button type="button" data-times="2" style="--p:.171">2×</button>
+          <button type="button" data-times="4" style="--p:.5125">4×</button>
+          <span data-t="marksLabel">times the minimum wage</span>
+        </div>
+      </div>
+      <table>
+        <tbody>
+          <tr id="r-salary"><th scope="row"><b data-t="rSalary">Basic salary</b><small data-t="rSalaryWhy">What the contract says</small></th><td>4,200,000</td></tr>
+          <tr id="r-transport" class="off"><th scope="row"><b data-t="rTransport">Transport allowance</b><small data-t="rTransportWhy">Only up to 2 minimum wages</small></th><td>0</td></tr>
+          <tr id="r-health"><th scope="row"><b data-t="rHealth">Health</b><small data-t="rHealthWhy">4% of the salary</small></th><td>−168,000</td></tr>
+          <tr id="r-pension"><th scope="row"><b data-t="rPension">Pension</b><small data-t="rPensionWhy">4% of the salary</small></th><td>−168,000</td></tr>
+          <tr id="r-solidarity" class="off"><th scope="row"><b data-t="rSolidarity">Solidarity fund</b><small data-t="rSolidarityWhy">1%, only from 4 minimum wages</small></th><td>0</td></tr>
+        </tbody>
+        <tfoot><tr id="r-net"><th scope="row" data-t="rNet">Net pay</th><td>3,864,000</td></tr></tfoot>
+      </table>
+      <p class="note" id="note" aria-live="polite">Above two minimum wages, the transport allowance is no longer paid.</p>
+      <p class="fine" data-t="slipFine">Simplified: it leaves out income tax withholding, overtime and other deductions.</p>
+    </div>
+  </form>
+</section>
+
+<section class="band work" id="work">
+  <div class="wrap two">
+    <h2 data-t="workTitle">The payroll system of a public university</h2>
+    <div class="prose">
+      <p data-t="work1">Since January 2024 I have worked on the financial ERP of Universidad Surcolombiana, in Neiva, mostly on payroll and pre-payroll.</p>
+      <p data-t="work2">I take part in the whole cycle: analysis, design, development, testing, deployment and support in production. When something fails, I find the cause, fix it and check it.</p>
+      <p data-t="work3">The code and the data belong to the university, so here I show the kind of problem I solve, with invented people.</p>
+    </div>
+  </div>
+
+  <div class="wrap lab">
+    <div class="labtext">
+      <h3 data-t="labTitle">Two totals that have to match</h3>
+      <p data-t="lab1">People are paid in whole pesos, so every deduction gets rounded. If accounting calculates the same deductions from the total, the result is different.</p>
+      <p data-t="lab2">Choose how the system rounds and see how far apart the two totals end up after 1,000 payslips.</p>
+      <fieldset id="modes">
+        <legend data-t="modesLegend">How the system rounds</legend>
+        <label><input type="radio" name="mode" value="truncate"><span><b data-t="mTruncate">Drops the decimals</b><small data-t="mTruncateWhy">The error always goes the same way</small></span><output id="d-truncate"></output></label>
+        <label><input type="radio" name="mode" value="round" checked><span><b data-t="mRound">Rounds to the nearest peso</b><small data-t="mRoundWhy">Better, but still a few pesos off</small></span><output id="d-round"></output></label>
+        <label><input type="radio" name="mode" value="payslips"><span><b data-t="mPayslips">Rounds once and adds up the payslips</b><small data-t="mPayslipsWhy">Accounting uses the amounts already paid</small></span><output id="d-payslips"></output></label>
+      </fieldset>
+    </div>
+    <figure class="chart">
+      <figcaption><b data-t="chartTitle">Difference between the two totals, in pesos</b></figcaption>
+      <div class="plot" id="plot" tabindex="0" role="img" aria-label=""><svg aria-hidden="true"></svg><div class="tip" hidden></div></div>
+      <div class="chartfoot"><span data-t="chartX">Payslips processed</span><button class="btn small" id="rerun" type="button" data-t="rerun">Try another 1,000 people</button></div>
+    </figure>
+  </div>
+</section>
+
+<section class="band stackband" id="stack">
+  <div class="wrap">
+    <div class="two">
+      <h2 data-t="stackTitle">One rule, from the table to the screen</h2>
+      <p class="prose" data-t="stackIntro">This is how the transport allowance on the payslip above would travel through the tools I use. It is an example written for this page, not code from the university.</p>
+    </div>
+    <div class="steps" role="tablist" aria-label="Steps" data-t-label="stepsLabel" id="steps">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><b data-t="s1">Database</b><small>SQL Server, Liquibase</small></button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><b data-t="s2">Rule</b><small>Java 21, Spring Boot</small></button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><b>API</b><small>REST, JSON</small></button>
+      <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><b data-t="s4">Screen</b><small>Angular, RxJS, PrimeNG</small></button>
+    </div>
+    <div class="panels">
+      <div role="tabpanel" id="p1" aria-labelledby="t1">
+        <div><h3 data-t="p1h">The yearly values live in a table</h3><p data-t="p1p">The minimum wage changes every January. As data, next year is one more row, and nobody has to touch the code. Liquibase records the change and knows how to undo it.</p></div>
+        <pre tabindex="0"><code data-hl="sql">--liquibase formatted sql
+--changeset diego:payroll-parameter-2026
+CREATE TABLE payroll_parameter (
+  payroll_year        INT           NOT NULL PRIMARY KEY,
+  minimum_wage        DECIMAL(15,2) NOT NULL,
+  transport_allowance DECIMAL(15,2) NOT NULL
+);
+
+INSERT INTO payroll_parameter
+  (payroll_year, minimum_wage, transport_allowance)
+VALUES (2026, 1750905, 249095);
+--rollback DROP TABLE payroll_parameter;</code></pre>
+      </div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <div><h3 data-t="p2h">The rule is written in one place</h3><p data-t="p2p">Money uses BigDecimal, never double. The rule receives the salary and the values for the year, so it can be tested without a database.</p></div>
+        <pre tabindex="0"><code data-hl="java">@Component
+public class TransportAllowanceRule {
+
+    private static final BigDecimal LIMIT = BigDecimal.valueOf(2);
+
+    public BigDecimal amountFor(BigDecimal salary, PayrollParameter year) {
+        BigDecimal ceiling = year.minimumWage().multiply(LIMIT);
+
+        return salary.compareTo(ceiling) &lt;= 0
+                ? year.transportAllowance()
+                : BigDecimal.ZERO;
+    }
+}</code></pre>
+      </div>
+      <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <div><h3 data-t="p3h">The API answers with the whole payslip</h3><p data-t="p3p">The screen does not repeat the calculation. This answer uses the salary you left on the payslip at the top.</p></div>
+        <pre tabindex="0"><code data-hl="json" id="json"></code></pre>
+      </div>
+      <div role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <div><h3 data-t="p4h">The screen asks only when it needs to</h3><p data-t="p4p">It waits until the person stops typing, and if a new salary arrives, it drops the previous request. The amount on screen always belongs to the last salary typed.</p></div>
+        <pre tabindex="0"><code data-hl="ts">@Component({
+  selector: 'app-payslip',
+  imports: [ReactiveFormsModule, InputNumberModule, CurrencyPipe],
+  templateUrl: './payslip.component.html',
+})
+export class PayslipComponent {
+  private readonly api = inject(PayslipApi);
+
+  readonly salary = new FormControl(4_200_000, { nonNullable: true });
+
+  readonly payslip = toSignal(
+    this.salary.valueChanges.pipe(
+      startWith(this.salary.value),
+      debounceTime(250),
+      switchMap((salary) => this.api.preview(salary, 2026)),
+    ),
+  );
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band shop" id="projects">
+  <div class="wrap">
+    <div class="two">
+      <h2 data-t="shopTitle">A Shopify store and the app that watches over it</h2>
+      <div class="prose">
+        <p data-t="shop1">A personal project: a custom storefront in Liquid, and an app inside the Shopify admin that receives every order, stores only what it needs and reports on sales.</p>
+        <p class="links"><a class="btn" href="https://github.com/diegovinascodev/shopify-fullstack-portfolio" data-t="shopCode">See the code on GitHub</a></p>
+      </div>
+    </div>
+
+    <div class="hook">
+      <h3 data-t="hookTitle">Send it the same order twice</h3>
+      <p class="prose" data-t="hook1">Shopify can deliver the same notice more than once. The app has to notice, or the sale would count double. Try it: this copies what my code does.</p>
+      <div class="actions" id="actions">
+        <button class="btn" type="button" data-act="new" data-t="aNew">New order</button>
+        <button class="btn" type="button" data-act="again" data-t="aAgain">Send it again</button>
+        <button class="btn ghost" type="button" data-act="fake" data-t="aFake">Send a forged one</button>
+        <button class="btn ghost" type="button" data-act="days" data-t="aDays">Let 10 days pass</button>
+      </div>
+      <div class="hookgrid">
+        <div class="card" id="req">
+          <h4 data-t="reqTitle">What arrives</h4>
+          <dl id="reqBody"></dl>
+        </div>
+        <div class="verdict" id="verdict" aria-live="polite"><b></b><span></span></div>
+        <div class="card">
+          <h4><span data-t="dbTitle">What is stored</span> <small id="day"></small></h4>
+          <table class="db"><thead><tr><th data-t="dbOrder">Order</th><th data-t="dbId">Notice</th><th data-t="dbAge">Age</th></tr></thead><tbody id="db"></tbody></table>
+        </div>
+      </div>
+      <details>
+        <summary data-t="hookCode">The lines that decide it</summary>
+        <pre tabindex="0"><code data-hl="java">async function createWebhookEvent(data) {
+  try {
+    await db.webhookEvent.create({ data });
+    return { created: true };
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &amp;&amp;
+      error.code === "P2002"
+    ) {
+      return { created: false };
+    }
+
+    throw error;
+  }
+}</code></pre>
+      </details>
+    </div>
+
+    <div class="shots">
+      <figure><img src="img/storefront.jpg" width="1400" height="506" loading="lazy" alt="Storefront with four products: bottle, laptop sleeve, desk lamp and keyboard." data-t-alt="alt1"><figcaption data-t="cap1">The storefront, with sections the merchant can arrange alone.</figcaption></figure>
+      <figure><img src="img/orders.jpg" width="1400" height="740" loading="lazy" alt="Orders report with three test orders, total revenue and average value." data-t-alt="alt2"><figcaption data-t="cap2">The orders report inside the Shopify admin, with test orders.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band meat" id="inventory">
+  <div class="wrap">
+    <div class="two">
+      <h2 data-t="meatTitle">Knowing which farm a cut of meat came from</h2>
+      <div class="prose">
+        <p data-t="meat1">My final project at university: an inventory system for businesses that sell meat. The data model links each cut to its breed, its farm and its distributor, and records what comes in and what goes out.</p>
+        <p class="tools">Next.js, Prisma ORM, PostgreSQL</p>
+      </div>
+    </div>
+    <ol class="chain">
+      <li><b data-t="c1">Farm</b><span data-t="c1p">where the animal was raised</span></li>
+      <li><b data-t="c2">Distributor</b><span data-t="c2p">who brings it</span></li>
+      <li><b data-t="c3">Entry</b><span data-t="c3p">date, price and origin</span></li>
+      <li><b data-t="c4">Cut</b><span data-t="c4p">breed and presentation</span></li>
+      <li><b data-t="c5">Exit</b><span data-t="c5p">quantity and date</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band game" id="game">
+  <div class="wrap two">
+    <h2 data-t="gameTitle">Making video games is my passion</h2>
+    <div class="prose">
+      <p data-t="passion1">Creativity is part of my day to day. In a game I imagine a world, its characters and its rules, and then I have to make all of it work.</p>
+      <p data-t="passion2">I bring that to my job too: when a problem has no obvious answer, I like finding another way around it.</p>
+    </div>
+  </div>
+  <div class="wrap lab">
+    <div class="labtext">
+      <h3 data-t="fightTitle">A fight you can replay exactly</h3>
+      <p data-t="game1">In my free time I build Reinos de El Dorado, a strategy game in Godot. Its fights are calculated apart from the screen, with a seed that always gives the same result. That way a server could check any fight, and the automated tests can repeat it.</p>
+      <p data-t="game2">This is a small version, with the same random number generator. Repeat a seed and compare the code of each fight.</p>
+    </div>
+    <div class="duel">
+      <form id="duelForm">
+        <label for="seed" data-t="seed">Seed</label>
+        <input id="seed" inputmode="numeric" maxlength="9" value="42" autocomplete="off">
+        <button class="btn" data-t="fight">Fight</button>
+        <button class="btn ghost" type="button" id="other" data-t="otherSeed">Another seed</button>
+      </form>
+      <div class="bars">
+        <div id="b-jaguar"><span><b data-t="jaguar">Jaguar warrior</b><output></output></span><i><u></u></i></div>
+        <div id="b-guardian"><span><b data-t="guardian">Golden raft guardian</b><output></output></span><i><u></u></i></div>
+      </div>
+      <ol class="log" id="log" tabindex="0" aria-label="Fight log" data-t-label="logLabel"></ol>
+      <ul class="prints" id="prints" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap two">
+    <div>
+      <h2 data-t="aboutTitle">About me</h2>
+      <p class="prose" data-t="about1">I like to understand first how the person who will use the system works, and write the code after that.</p>
+      <p class="prose" data-t="about2">I am from Colombia and speak native Spanish and B2 English.</p>
+      <dl class="kit">
+        <dt data-t="k1">Backend</dt><dd data-t="k1v">Java 21, Spring Boot 3, Hibernate/JPA, REST APIs</dd>
+        <dt data-t="k2">Data</dt><dd data-t="k2v">SQL Server, PostgreSQL, Liquibase, data modeling, query tuning</dd>
+        <dt data-t="k3">Frontend</dt><dd>Angular, TypeScript, RxJS, PrimeNG</dd>
+        <dt data-t="k4">Tools</dt><dd>Docker, SonarQube, Maven, Git</dd>
+      </dl>
+    </div>
+    <ol class="time">
+      <li><span data-t="y1">January 2024 to today</span><b data-t="y1h">Software engineer</b><p data-t="y1p">Universidad Surcolombiana. Payroll and pre-payroll in the financial ERP.</p></li>
+      <li><span data-t="y2">August 2026</span><b data-t="y2h">Shopify integration</b><p data-t="y2p">Personal project: storefront, admin app and order reports.</p></li>
+      <li><span>2019 – 2023</span><b data-t="y3h">Software engineering degree</b><p data-t="y3p">Universidad Surcolombiana, with an emphasis on databases.</p></li>
+      <li><span data-t="y4">Course</span><b lang="es">Programa de Desarrollo de Software</b><p data-t="y4p">Colombian Ministry of Information Technologies and Communications (MinTIC).</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2 data-t="contactTitle">Let’s talk</h2>
+        <p class="big" id="clock">I work from Neiva, Colombia (UTC−5).</p>
+      </div>
+      <p class="links">
+        <a class="btn" href="https://www.linkedin.com/in/diego-vinasco-757578233/" data-t="contactIn">Find me on LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/diegovinascodev" data-t="contactGit">See my GitHub</a>
+      </p>
+    </div>
+    <p class="colophon" data-t="colophon">Made with plain HTML, CSS and JavaScript. All the calculations run in your browser.</p>
+  </div>
+</footer>
+
+<script src="js/payroll.js"></script>
+<script src="js/duel.js"></script>
+<script src="js/text.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
