@@ -473,7 +473,7 @@
 
   /* ---------- language ---------- */
   const english = {};
-  const TARGETS = [["data-t", null], ["data-t-label", "aria-label"], ["data-t-alt", "alt"], ["data-t-src", "src"]];
+  const TARGETS = [["data-t", null], ["data-t-label", "aria-label"], ["data-t-alt", "alt"], ["data-t-src", "src"], ["data-t-href", "href"]];
   for (const [mark, attribute] of TARGETS) {
     for (const node of $$(`[${mark}]`)) {
       english[node.getAttribute(mark)] = attribute ? node.getAttribute(attribute) : node.textContent;

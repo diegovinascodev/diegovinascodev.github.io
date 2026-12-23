@@ -175,6 +175,16 @@ code{font:inherit}
 .appshot img{border-radius:8px;box-shadow:0 0 0 1px var(--rule)}
 .appshot figcaption{margin-top:10px;color:var(--soft);font-size:16px}
 
+/* flyer */
+.search{background:var(--paper)}
+.search .two{align-items:center;gap:40px 56px}
+.search .prose{margin-top:18px}
+.search .tools{color:var(--soft)}
+.search .prose .links{margin-top:20px}
+.search figure{width:100%;max-width:560px;justify-self:end}
+.search img{border-radius:8px;box-shadow:0 0 0 1px var(--rule)}
+.search figcaption{margin-top:10px;color:var(--soft);font-size:16px}
+
 /* shopify */
 .shop{background:var(--ground);color:var(--light);--b:var(--light);--f:var(--ground)}
 .shop .prose .links{margin-top:20px}
