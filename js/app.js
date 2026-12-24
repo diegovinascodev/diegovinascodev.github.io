@@ -462,6 +462,51 @@
     drawHour();
   }
 
+  /* ---------- a block at night ---------- */
+  // Same drawing as the progress bar of Luz en mi cuadra. x, width, height and color of each house.
+  const HOUSES = [[0, 25, 17, 0], [27, 21, 22, 1], [50, 28, 14, 2], [82, 24, 19, 1], [108, 20, 24, 0], [130, 26, 16, 2], [158, 24, 20, 0], [184, 19, 13, 1], [205, 19, 21, 2]];
+  const STARS = [[14, 4], [39, 9], [61, 3], [88, 7], [119, 2], [141, 8], [170, 4], [196, 7], [215, 3]];
+  const LAMPS = Array.from({ length: 8 }, (_, i) => ({ x: 28 * i + 10, on: i < 2 }));
+  const GROUND = 42;
+  const street = $("#street");
+  const rect = (className, x, y, width, height) => shape("rect", { class: className, x, y, width, height });
+
+  function buildStreet() {
+    const view = shape("svg", { viewBox: "0 0 224 46", "shape-rendering": "crispEdges", "aria-hidden": "true" });
+    view.append(...STARS.map(([x, y]) => rect("star", x, y, 1, 1)));
+    for (const [x, width, height, color] of HOUSES) {
+      const house = shape("g", { class: `house h${color}`, "data-middle": x + width / 2 });
+      house.append(rect("wall", x, GROUND - height, width, height), rect("roof", x - 1, GROUND - height - 2, width + 2, 2),
+        rect("door", x + width - 8, GROUND - 8, 5, 8), rect("pane", x + 3, GROUND - 9, 5, 4));
+      view.append(house);
+    }
+    view.append(rect("road", 0, GROUND, 224, 4));
+    street.append(view);
+    LAMPS.forEach((lamp, i) => {
+      const { x } = lamp;
+      lamp.drawing = shape("g");
+      lamp.drawing.append(shape("path", { class: "beam", d: `M${x + 5} 14h4v4h1v4h1v4h1v4h1v4h1v4h1v4h-16v-4h1v-4h1v-4h1v-4h1v-4h1v-4h1z` }),
+        shape("path", { class: "post", d: `M${x} 11h8v1h-7v30h-1z` }), rect("bulb", x + 5, 12, 4, 2));
+      view.append(lamp.drawing);
+      lamp.button = Object.assign(el("button"), { type: "button" });
+      lamp.button.style.left = `${i * 12.5}%`;
+      lamp.button.addEventListener("click", () => { lamp.on = !lamp.on; drawStreet(); });
+      street.append(lamp.button);
+    });
+  }
+  function drawStreet() {
+    LAMPS.forEach((lamp, i) => {
+      lamp.drawing.setAttribute("class", lamp.on ? "on" : "");
+      lamp.button.setAttribute("aria-pressed", lamp.on);
+      lamp.button.setAttribute("aria-label", t.lamp(i + 1));
+    });
+    for (const house of $$(".house", street)) {
+      house.classList.toggle("warm", LAMPS.some((lamp) => lamp.on && Math.abs(lamp.x + 5 - house.dataset.middle) < 17));
+    }
+    $("#blockNote").textContent = t.block(LAMPS.filter((lamp) => lamp.on).length, LAMPS.length);
+  }
+  buildStreet();
+
   /* ---------- time in Neiva ---------- */
   function drawClock() {
     const now = new Date();
@@ -502,6 +547,7 @@
     drawFight(current.shown);
     drawHistory();
     drawDays();
+    drawStreet();
     drawClock();
     if (!remember) return;
     try { localStorage.setItem("lang", lang); } catch { /* private mode */ }

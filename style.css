@@ -175,6 +175,29 @@ code{font:inherit}
 .appshot img{border-radius:8px;box-shadow:0 0 0 1px var(--rule)}
 .appshot figcaption{margin-top:10px;color:var(--soft);font-size:16px}
 
+/* street lights */
+.night{background:#0f2233;color:#edf4f7;padding-bottom:0;--b:#ffd36b;--f:#2a1f00}
+.night .two{align-items:center;gap:40px 56px}
+.night .prose{margin-top:18px}
+.night .tools,.night figcaption{color:#b3c7d3}
+.night .prose .links{margin-top:20px}
+.night figure{width:100%;max-width:560px;justify-self:end}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.phones img{border-radius:14px;box-shadow:0 0 0 1px #35566d}
+.night figcaption{margin-top:12px;font-size:16px}
+.block{margin-top:clamp(48px,6vw,76px)}
+.block p{margin-top:8px;color:#b3c7d3;min-height:3.1em}
+.street{position:relative;margin:8px calc(-1*max(5vw,18px)) 0}
+.street svg{display:block;width:100%;height:auto}
+.street button{position:absolute;top:0;bottom:0;width:12.5%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.street button:hover{background:linear-gradient(#0000,#ffd36b14)}
+.street button:focus-visible{outline-offset:-4px}
+.star{fill:#8fb0c4}.post{fill:#8aa3b2}.bulb{fill:#45606f}.road{fill:#2c4a5e}
+.wall{fill:#1b374c}.h1 .wall{fill:#1f3d50}.h2 .wall{fill:#18324a}.roof{fill:#2a4c63}.door,.pane{fill:#12293b}
+.wall,.roof,.door,.pane{transition:fill .4s}
+.warm .wall{fill:#a9683f}.warm.h1 .wall{fill:#4f8a80}.warm.h2 .wall{fill:#b98b45}.warm .roof{fill:#7a3f2b}.warm .door{fill:#4a2c20}.warm .pane{fill:#ffe9ae}
+.beam{fill:#ffd36b;opacity:0}.on .beam{opacity:.26}.on .bulb{fill:#fff6d8}
+
 /* flyer */
 .search{background:var(--paper)}
 .search .two{align-items:center;gap:40px 56px}

@@ -228,6 +228,33 @@ export class PayslipComponent {
   </div>
 </section>
 
+<section class="band night" id="light">
+  <div class="wrap two">
+    <div>
+      <h2 data-t="lightTitle">A broken street light, and who has to fix it</h2>
+      <div class="prose">
+        <p data-t="light1">A personal project: a web application to report a street light in any town of Colombia. It asks short questions, one at a time, and writes the petition to the office that has to answer.</p>
+        <p data-t="light2">It knows which office that is, and it counts the working days with the Colombian holidays to give the date when the answer is due.</p>
+        <p data-t="light3">There is no server and no account. Each person sends the petition from their own email. The application is in Spanish.</p>
+        <p class="tools">Angular, TypeScript</p>
+        <p class="links"><a class="btn" href="https://diegovinascodev.github.io/luz-en-mi-cuadra/" data-t="lightOpen">Open Luz en mi cuadra</a><a class="btn ghost" href="https://github.com/diegovinascodev/luz-en-mi-cuadra" data-t="shopCode">See the code on GitHub</a></p>
+      </div>
+    </div>
+    <figure>
+      <div class="phones">
+        <img src="img/light-map.jpg" width="692" height="1498" loading="lazy" alt="Map of a neighborhood at night with the broken light marked in yellow." data-t-alt="altLight1">
+        <img src="img/light-petition.jpg" width="692" height="1498" loading="lazy" alt="The finished petition, with the date when the answer is due." data-t-alt="altLight2">
+      </div>
+      <figcaption data-t="capLight">The map and the finished petition. The person is made up.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap block">
+    <h3 data-t="blockTitle">Light up the block</h3>
+    <p id="blockNote" aria-live="polite"></p>
+  </div>
+  <div class="street" id="street" role="group" aria-label="Street lamps" data-t-label="blockLabel"></div>
+</section>
+
 <section class="band search" id="flyer">
   <div class="wrap two">
     <div>
@@ -366,6 +393,7 @@ export class PayslipComponent {
     </div>
     <ol class="time">
       <li><span data-t="y1">January 2024 to today</span><b data-t="y1h">Software engineer</b><p data-t="y1p">Universidad Surcolombiana. Payroll and pre-payroll in the financial ERP.</p></li>
+      <li><span data-t="y7">December 2026</span><b lang="es">Luz en mi cuadra</b><p data-t="y7p">Personal project: petitions to fix street lights in Colombia, in Angular and TypeScript.</p></li>
       <li><span data-t="y6">December 2026</span><b data-t="y6h">Te buscamos</b><p data-t="y6p">Personal project: flyers for missing people, in Angular and TypeScript.</p></li>
       <li><span data-t="y5">December 2026</span><b data-t="y5h">Monthly payroll</b><p data-t="y5p">Personal project: a web application in Java, Spring Boot and Angular.</p></li>
       <li><span data-t="y2">August 2026</span><b data-t="y2h">Shopify integration</b><p data-t="y2p">Personal project: storefront, admin app and order reports.</p></li>
